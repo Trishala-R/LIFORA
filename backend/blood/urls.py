@@ -12,7 +12,8 @@ from .views import (
     BloodRequestFulfillmentAPIView,
     BloodRequestCancellationAPIView,
     DonorResponseListCreateAPIView,
-    DonorResponseDetailAPIView
+    DonorResponseDetailAPIView,
+    DonationListCreateAPIView
 )
 urlpatterns = [
     # Blood Donors
@@ -35,4 +36,6 @@ urlpatterns = [
     path('requests/<int:pk>/approve/', BloodRequestApprovalAPIView.as_view(), name='blood-request-approve'),
     path('requests/<int:pk>/fulfill/', BloodRequestFulfillmentAPIView.as_view(), name='blood-request-fulfill'),
     path('requests/<int:pk>/cancel/', BloodRequestCancellationAPIView.as_view(), name='blood-request-cancel'),
+    # Donation History
+path('donations/', DonationListCreateAPIView.as_view(), name='donation-list-create'),
 ]

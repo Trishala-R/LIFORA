@@ -1,10 +1,14 @@
 
 from django.db import transaction
 from rest_framework import generics
-from rest_framework.permissions import AllowAny
 from rest_framework.exceptions import ValidationError
 
-from accounts.permissions import IsSuperAdmin, IsHospitalAdmin, IsDoctor
+from accounts.permissions import (
+    IsSuperAdmin,
+    IsHospitalAdmin,
+    IsDoctor,
+    IsPatient,
+)
 
 from .models import Ambulance, AmbulanceRequest, EmergencyIncident
 from .serializers import (
@@ -19,7 +23,7 @@ class AmbulanceListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = AmbulanceSerializer
 
     def get_permissions(self):
-        if self.request.method == 'GET':
+        if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
             return [(IsSuperAdmin | IsHospitalAdmin | IsDoctor)()]
         return [(IsSuperAdmin | IsHospitalAdmin)()]
 
@@ -49,7 +53,7 @@ class AmbulanceDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = AmbulanceSerializer
 
     def get_permissions(self):
-        if self.request.method == 'GET':
+        if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
             return [(IsSuperAdmin | IsHospitalAdmin | IsDoctor)()]
         return [(IsSuperAdmin | IsHospitalAdmin)()]
 
@@ -69,23 +73,31 @@ class AmbulanceDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     def perform_destroy(self, instance):
         if instance.status == 'ON_TRIP' or instance.assigned_emergency:
             raise ValidationError({
-                'detail': 'Ambulances on a trip or assigned to an emergency cannot be deleted.'
+                'detail':
+                    'Ambulances on a trip or assigned to an emergency cannot be deleted.'
             })
 
         instance.delete()
 
 
-class PublicAmbulanceRequestAPIView(generics.CreateAPIView):
-    queryset = AmbulanceRequest.objects.all()
+class PublicAmbulanceRequestAPIView(generics.ListCreateAPIView):
     serializer_class = AmbulanceRequestSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [IsPatient]
+
+    def get_queryset(self):
+        return AmbulanceRequest.objects.filter(
+            patient=self.request.user.patient_profile
+        ).order_by('-created_at')
 
     def perform_create(self, serializer):
+        user = self.request.user
+
         hospital = serializer.validated_data.get('hospital')
 
         if not hospital:
             raise ValidationError({
-                'hospital': 'Please select a hospital for the ambulance request.'
+                'hospital':
+                    'Please select a hospital for the ambulance request.'
             })
 
         incident = EmergencyIncident.objects.create(
@@ -94,7 +106,10 @@ class PublicAmbulanceRequestAPIView(generics.CreateAPIView):
             location=serializer.validated_data['location'],
         )
 
-        serializer.save(incident=incident)
+        serializer.save(
+            patient=user.patient_profile,
+            incident=incident
+        )
 
 
 class AmbulanceRequestManagementListAPIView(generics.ListAPIView):
@@ -110,7 +125,6 @@ class AmbulanceRequestManagementListAPIView(generics.ListAPIView):
         return AmbulanceRequest.objects.filter(
             hospital=user.profile.hospital
         )
-
 
 
 class AmbulanceRequestManagementDetailAPIView(generics.RetrieveUpdateAPIView):
@@ -144,19 +158,22 @@ class AmbulanceRequestManagementDetailAPIView(generics.RetrieveUpdateAPIView):
 
         if old_status == 'DISPATCHED' and new_ambulance != old_ambulance:
             raise ValidationError({
-                'ambulance': 'Ambulance cannot be changed after dispatch.'
+                'ambulance':
+                    'Ambulance cannot be changed after dispatch.'
             })
 
         if new_status == 'DISPATCHED':
             if not new_ambulance:
                 raise ValidationError({
-                    'ambulance': 'Assign an ambulance before dispatch.'
+                    'ambulance':
+                        'Assign an ambulance before dispatch.'
                 })
 
             if old_status != 'DISPATCHED':
                 if new_ambulance.status != 'AVAILABLE':
                     raise ValidationError({
-                        'ambulance': 'This ambulance is not available.'
+                        'ambulance':
+                            'This ambulance is not available.'
                     })
 
         instance = serializer.save()
@@ -200,7 +217,6 @@ class AmbulanceRequestManagementDetailAPIView(generics.RetrieveUpdateAPIView):
                 'ambulances_dispatched',
                 'status'
             ])
-
 
 
 class EmergencyIncidentListAPIView(generics.ListCreateAPIView):

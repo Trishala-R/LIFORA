@@ -1,0 +1,139 @@
+
+.donation-history-page {
+  width: 100%;
+}
+
+.donation-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.donation-history-header h2 {
+  color: #123B5D;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.donation-history-header p {
+  color: #8795a1;
+  margin: 0;
+}
+
+.donation-refresh-btn {
+  border: 1px solid #176B87;
+  background: white;
+  color: #176B87;
+  border-radius: 9px;
+  padding: 10px 18px;
+}
+
+.donation-history-count {
+  color: #123B5D;
+  margin-bottom: 18px;
+}
+
+.donation-history-list {
+  display: grid;
+  gap: 18px;
+}
+
+.donation-history-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: white;
+  border: 1px solid #e8edf1;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(18, 59, 93, 0.05);
+}
+
+.donation-history-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #EAF5F5;
+  color: #176B87;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.donation-history-details {
+  flex: 1;
+}
+
+.donation-history-details h5 {
+  color: #123B5D;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.donation-history-details p {
+  color: #647586;
+  margin-bottom: 9px;
+}
+
+.donation-history-notes {
+  background: #F7F9FC;
+  padding: 12px;
+  border-radius: 8px;
+  color: #647586;
+  margin-top: 12px;
+}
+
+.donation-verified-badge {
+  color: #24856b;
+  background: #e8f7f1;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.donation-history-empty {
+  background: white;
+  border-radius: 14px;
+  padding: 55px 20px;
+  text-align: center;
+  color: #8795a1;
+}
+
+.donation-history-empty > i {
+  font-size: 42px;
+  color: #40A99A;
+}
+
+.donation-history-empty h5 {
+  color: #123B5D;
+  margin-top: 15px;
+}
+
+.donation-history-empty button {
+  background: #176B87;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+}
+
+@media (max-width: 600px) {
+  .donation-history-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .donation-history-card {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .donation-verified-badge {
+    margin-left: 68px;
+  }
+}

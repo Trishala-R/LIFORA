@@ -13,6 +13,9 @@ class AppointmentSerializer(serializers.ModelSerializer):
         model = Appointment
         fields = '__all__'
         read_only_fields = ['id', 'created_at']
+        extra_kwargs = {
+        'patient': {'required': False}
+    }
 
     def validate(self, attrs):
 
@@ -49,6 +52,22 @@ class AppointmentSerializer(serializers.ModelSerializer):
 
         if request and request.user.is_authenticated:
             role = request.user.profile.role
+
+        # Automatically assign the logged-in patient
+        if role == 'PATIENT' and not instance:
+            patient_profile = getattr(
+                request.user,
+                'patient_profile',
+                None
+            )
+
+            if not patient_profile:
+                raise serializers.ValidationError({
+                    'patient': 'No patient profile is linked to your account.'
+                })
+
+            attrs['patient'] = patient_profile
+            patient = patient_profile
 
         # Patient ownership validation
         if role == 'PATIENT':

@@ -1,111 +1,1037 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* =================================
+   LIFORA - HOMEPAGE DESIGN
+================================= */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+.lifora-first-hero {
+  background: #F7F9FC;
+  padding: 75px 0 85px;
+  overflow: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+.lifora-first-hero .container {
+  max-width: 1320px;
 }
 
-body {
+/* HERO LAYOUT */
+
+.lifora-hero-row {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: start;
+  column-gap: 45px;
   margin: 0;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+.lifora-hero-content {
+  width: 100%;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.lifora-hero-visual {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin-top: 5px;
+}
+
+/* HERO TEXT */
+
+.lifora-first-label {
+  display: inline-block;
+  color: #40A99A;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.lifora-first-heading {
+  color: #123B5D;
+  font-size: clamp(36px, 4.2vw, 57px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+
+.lifora-first-heading span {
+  color: #176B87;
+}
+
+.lifora-first-description {
+  max-width: 540px;
+  color: #64748B;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+/* GET STARTED BUTTON */
+
+.lifora-first-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  background: #176B87;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.lifora-first-button:hover {
+  background: #123B5D;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(18, 59, 93, 0.18);
+}
+
+/* TRUST TEXT */
+
+.lifora-first-trust {
+  margin-top: 25px;
+  color: #64748B;
+  font-size: 13px;
+}
+
+.lifora-first-trust i {
+  color: #40A99A;
+  font-size: 17px;
+}
+
+/* HERO IMAGE */
+
+.lifora-first-image-wrapper {
+  width: 108%;
+  height: 480px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #EAF5F5;
+  box-shadow: 0 25px 55px rgba(18, 59, 93, 0.16);
+  transform: translateX(8px);
+}
+
+.lifora-first-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =================================
+   LIFORA NAVBAR BRANDING
+================================= */
+
+.navbar-brand {
+  gap: 12px !important;
+  text-decoration: none;
+}
+
+.navbar-brand .fw-bold {
+  color: #40A99A !important;
+  font-size: 32px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2.5px;
+  text-shadow: 0 2px 8px rgba(64, 169, 154, 0.2);
+  transition: all 0.3s ease;
+}
+
+.lifora-logo-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #40A99A;
+  color: #FFFFFF;
+  border-radius: 12px;
+  font-size: 23px;
+  box-shadow: 0 4px 12px rgba(64, 169, 154, 0.25);
+}
+
+.navbar-brand:hover .fw-bold {
+  color: #FFFFFF !important;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 767px) {
+  .lifora-first-hero {
+    padding: 50px 0 60px;
+  }
+
+  .lifora-hero-row {
+    grid-template-columns: 1fr;
+    row-gap: 35px;
+  }
+
+  .lifora-hero-visual {
+    margin-top: 0;
+  }
+
+  .lifora-first-heading {
+    font-size: 36px;
+  }
+
+  .lifora-first-image-wrapper {
+    width: 100%;
+    height: 300px;
+    transform: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .lifora-first-hero {
+    padding: 40px 0 50px;
+  }
+
+  .lifora-first-heading {
+    font-size: 32px;
+  }
+
+  .lifora-first-description {
+    font-size: 15px;
+  }
+
+  .lifora-first-image-wrapper {
+    height: 250px;
+    border-radius: 16px;
+  }
+
+  .navbar-brand .fw-bold {
+    font-size: 27px !important;
+  }
+}
+
+/* =================================
+   LIFORA DASHBOARD
+================================= */
+
+.lifora-dashboard {
+  min-height: 100vh;
+  display: flex;
+  background: #F7F9FC;
+  color: #123B5D;
+}
+
+/* SIDEBAR */
+
+.lifora-sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+  background: #123B5D;
+  color: #FFFFFF;
+  padding: 28px 18px;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
+.lifora-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #40A99A;
+  padding: 0 10px;
+  margin-bottom: 55px;
+}
+
+.lifora-sidebar-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #40A99A;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.lifora-sidebar-label {
+  color: #A9C1D2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 0 12px;
+  margin-bottom: 15px;
+}
+
+.lifora-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lifora-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  color: #D1E0EA;
+  font-size: 13px;
   font-weight: 500;
-  color: var(--text-h);
+  cursor: default;
+  transition: 0.2s ease;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.lifora-sidebar-item i {
+  font-size: 17px;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+
+.lifora-sidebar-item.active {
+  background: #176B87;
+  color: #FFFFFF;
+  font-weight: 700;
 }
-p {
+
+.lifora-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.lifora-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 5px 18px;
+}
+
+.lifora-user-avatar,
+.lifora-topbar-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #40A99A;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.lifora-user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lifora-user-info strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lifora-user-info span {
+  color: #A9C1D2;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.lifora-sidebar-logout {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  color: #FFFFFF;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+}
+
+.lifora-sidebar-logout i {
+  margin-right: 10px;
+}
+
+.lifora-sidebar-logout:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* MAIN AREA */
+
+.lifora-dashboard-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lifora-dashboard-topbar {
+  min-height: 85px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E8EDF2;
+  padding: 15px 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lifora-breadcrumb {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: #40A99A;
+}
+
+.lifora-dashboard-topbar h5 {
+  margin: 5px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #123B5D;
+}
+
+.lifora-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.lifora-role-badge {
+  background: #EAF5F5;
+  color: #176B87;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lifora-topbar-avatar {
+  width: 36px;
+  height: 36px;
+}
+
+/* CONTENT */
+
+.lifora-dashboard-content {
+  max-width: 1450px;
+  margin: auto;
+  padding: 35px 38px 55px;
+}
+
+.lifora-welcome-banner {
+  min-height: 190px;
+  background: linear-gradient(110deg, #123B5D, #176B87);
+  border-radius: 18px;
+  padding: 35px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.lifora-welcome-tag {
+  color: #8DE0D2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.lifora-welcome-banner h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  margin: 13px 0 9px;
+}
+
+.lifora-welcome-banner p {
+  color: #D4E5EE;
+  font-size: 14px;
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.lifora-welcome-icon {
+  font-size: 95px;
+  color: rgba(255,255,255,0.16);
+  padding: 0 25px;
 }
 
-code {
+/* SECTION HEADINGS */
+
+.lifora-overview-section,
+.lifora-services-section,
+.lifora-appointment-section {
+  margin-top: 38px;
+}
+
+.lifora-section-heading {
+  margin-bottom: 20px;
+}
+
+.lifora-section-heading h4,
+.lifora-appointment-section h4 {
+  color: #123B5D;
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.lifora-section-heading p,
+.lifora-appointment-section > div:first-child p {
+  color: #7B8A9B;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* STATISTICS */
+
+.lifora-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.lifora-stat-card {
+  background: #FFFFFF;
+  border: 1px solid #EAF0F4;
+  border-radius: 13px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(18,59,93,0.035);
+}
+
+.lifora-stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  margin-bottom: 17px;
+}
+
+.lifora-stat-icon.blue,
+.lifora-service-icon.blue {
+  background: #EAF2FA;
+  color: #176B87;
+}
+
+.lifora-stat-icon.teal,
+.lifora-service-icon.teal {
+  background: #E6F6F2;
+  color: #299987;
+}
+
+.lifora-stat-icon.purple,
+.lifora-service-icon.purple {
+  background: #F0EDFA;
+  color: #7963B5;
+}
+
+.lifora-stat-icon.orange,
+.lifora-service-icon.orange {
+  background: #FFF2E5;
+  color: #D98A39;
+}
+
+.lifora-stat-card > span {
+  display: block;
+  color: #6C7B8D;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lifora-stat-card > strong {
+  display: block;
+  color: #123B5D;
+  font-size: 28px;
+  margin: 7px 0;
+}
+
+.lifora-stat-card > small {
+  color: #9AA7B5;
+  font-size: 10px;
+}
+
+.lifora-data-note {
+  color: #8997A6;
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+/* SERVICES */
+
+.lifora-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.lifora-service-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #EAF0F4;
+  border-radius: 13px;
+  padding: 23px;
+  min-height: 165px;
+  transition: 0.25s ease;
+}
+
+.lifora-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(18,59,93,0.08);
+  border-color: #B9DFDA;
+}
+
+.lifora-service-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 17px;
+}
+
+.lifora-service-icon.red {
+  background: #FCEBEC;
+  color: #D85B66;
+}
+
+.lifora-service-card h5 {
+  color: #123B5D;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.lifora-service-card p {
+  color: #7B8A9B;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.lifora-service-arrow {
+  position: absolute;
+  right: 20px;
+  top: 24px;
+  color: #40A99A;
+}
+
+/* APPOINTMENTS */
+
+.lifora-empty-appointments {
+  background: #FFFFFF;
+  border: 1px dashed #CAD9E1;
+  border-radius: 13px;
+  padding: 35px 20px;
+  text-align: center;
+  margin-top: 18px;
+}
+
+.lifora-empty-appointments > i {
+  color: #40A99A;
+  font-size: 35px;
+}
+
+.lifora-empty-appointments h5 {
+  color: #123B5D;
   font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  font-weight: 700;
+  margin-top: 13px;
+}
+
+.lifora-empty-appointments p {
+  color: #8795A4;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .lifora-sidebar {
+    width: 225px;
+    min-width: 225px;
+  }
+
+  .lifora-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lifora-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .lifora-dashboard {
+    display: block;
+  }
+
+  .lifora-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .lifora-sidebar-brand {
+    margin-bottom: 20px;
+  }
+
+  .lifora-sidebar-label,
+  .lifora-sidebar-bottom,
+  .lifora-sidebar-menu {
+    display: none;
+  }
+
+  .lifora-dashboard-topbar {
+    padding: 15px 20px;
+  }
+
+  .lifora-dashboard-content {
+    padding: 22px 18px 40px;
+  }
+
+  .lifora-welcome-banner {
+    padding: 27px 23px;
+    min-height: 160px;
+  }
+
+  .lifora-welcome-icon {
+    font-size: 55px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .lifora-stat-grid,
+  .lifora-service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lifora-role-badge {
+    display: none;
+  }
+
+  .lifora-welcome-icon {
+    display: none;
+  }
+
+  .lifora-welcome-banner h1 {
+    font-size: 24px;
+  }
+
+  .lifora-dashboard-topbar {
+    padding: 14px;
+  }
+}
+
+
+/* =========================================
+   LIFORA - DOCTOR DASHBOARD
+========================================= */
+
+.doctor-dashboard {
+  background: #F7F9FC;
+}
+
+.doctor-dashboard .lifora-sidebar {
+  background: #123B5D;
+}
+
+.doctor-dashboard .lifora-sidebar-item {
+  border: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.doctor-dashboard .lifora-sidebar-item:hover,
+.doctor-dashboard .lifora-sidebar-item.active {
+  background: rgba(255, 255, 255, 0.13);
+  color: #FFFFFF;
+}
+
+.doctor-dashboard .lifora-sidebar-logout {
+  color: #FFFFFF;
+}
+
+.doctor-dashboard .lifora-sidebar-logout:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.doctor-dashboard .doctor-service-active {
+  border: 1px solid #40A99A;
+  background: #EAF5F5;
+}
+
+.doctor-dashboard .doctor-service-active .lifora-service-icon {
+  background: #40A99A;
+  color: #FFFFFF;
+}
+
+.doctor-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.doctor-dashboard .lifora-stat-card {
+  border: 1px solid #E5EBF1;
+  box-shadow: 0 3px 12px rgba(18, 59, 93, 0.04);
+}
+
+.doctor-workspace {
+  background: #FFFFFF;
+  border: 1px solid #E5EBF1;
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 28px;
+  box-shadow: 0 3px 12px rgba(18, 59, 93, 0.04);
+}
+
+.doctor-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.doctor-section-heading h3 {
+  color: #123B5D;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.doctor-section-heading p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.doctor-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.doctor-filter-tabs button {
+  border: 1px solid #DCE5ED;
+  background: #FFFFFF;
+  color: #526579;
+  border-radius: 8px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.doctor-filter-tabs button.active {
+  background: #176B87;
+  color: #FFFFFF;
+  border-color: #176B87;
+}
+
+.doctor-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.doctor-data-table {
+  min-width: 720px;
+  margin-bottom: 0;
+}
+
+.doctor-data-table thead th {
+  background: #F3F7FA;
+  color: #526579;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  padding: 14px;
+  white-space: nowrap;
+  border-bottom: 1px solid #E5EBF1;
+}
+
+.doctor-data-table tbody td {
+  color: #34495E;
+  font-size: 13px;
+  padding: 14px;
+  border-color: #EDF1F5;
+}
+
+.doctor-data-table tbody tr:hover {
+  background: #F8FBFD;
+}
+
+.doctor-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.doctor-status-success {
+  background: #E4F5ED;
+  color: #16804A;
+}
+
+.doctor-status-warning {
+  background: #FFF3D9;
+  color: #986500;
+}
+
+.doctor-status-danger {
+  background: #FCE8E8;
+  color: #C03939;
+}
+
+.doctor-status-secondary {
+  background: #EDF1F5;
+  color: #64748B;
+}
+
+.doctor-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.doctor-empty-state {
+  text-align: center;
+  padding: 45px 20px;
+  color: #718096;
+}
+
+.doctor-empty-state > i {
+  font-size: 38px;
+  color: #40A99A;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.doctor-empty-state h5 {
+  color: #123B5D;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.doctor-empty-state p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.doctor-information-note {
+  margin-top: 18px;
+  padding: 13px 15px;
+  background: #EAF5F5;
+  border-radius: 9px;
+  color: #176B87;
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.doctor-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: #123B5D;
+}
+
+.doctor-loading p {
+  font-size: 14px;
+}
+
+@media (max-width: 991px) {
+  .doctor-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doctor-workspace {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  .doctor-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-workspace {
+    padding: 14px;
+  }
+
+  .doctor-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doctor-filter-tabs {
+    gap: 6px;
+  }
+
+  .doctor-filter-tabs button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Doctor consultation record form */
+
+.doctor-record-form {
+  background: #FFFFFF;
+  border: 1px solid #E5EBF1;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 25px;
+}
+
+.doctor-record-form h4 {
+  color: #123B5D;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.doctor-record-form > p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.doctor-record-form .form-label {
+  color: #34495E;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.doctor-record-form .form-control,
+.doctor-record-form .form-select {
+  border-color: #DCE5ED;
+  font-size: 14px;
+  padding: 10px 12px;
+}
+
+.doctor-record-form .form-control:focus,
+.doctor-record-form .form-select:focus {
+  border-color: #40A99A;
+  box-shadow: 0 0 0 3px rgba(64, 169, 154, 0.12);
 }

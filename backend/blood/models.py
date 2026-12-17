@@ -1,5 +1,7 @@
+
 from django.db import models
 from django.contrib.auth.models import User
+from django.core.validators import MinValueValidator
 
 
 class BloodDonor(models.Model):
@@ -41,6 +43,7 @@ class BloodDonor(models.Model):
     def __str__(self):
         return f"{self.user.username} - {self.blood_group}"
 
+
 class BloodInventory(models.Model):
 
     hospital = models.ForeignKey(
@@ -63,6 +66,7 @@ class BloodInventory(models.Model):
 
     def __str__(self):
         return f"{self.hospital.name} - {self.blood_group}"
+
 
 class BloodRequest(models.Model):
 
@@ -119,6 +123,7 @@ class BloodRequest(models.Model):
     def __str__(self):
         return f"{self.blood_group} - {self.hospital.name} - {self.status}"
 
+
 class DonorResponse(models.Model):
 
     RESPONSE_CHOICES = [
@@ -158,6 +163,7 @@ class DonorResponse(models.Model):
     def __str__(self):
         return f"{self.donor} - {self.blood_request} - {self.response}"
 
+
 class BloodReservation(models.Model):
 
     blood_request = models.ForeignKey(
@@ -188,4 +194,43 @@ class BloodReservation(models.Model):
         return (
             f"{self.blood_request.blood_group} - "
             f"{self.units_reserved} units"
+        )
+
+
+class Donation(models.Model):
+
+    donor = models.ForeignKey(
+        BloodDonor,
+        on_delete=models.PROTECT,
+        related_name='donations'
+    )
+
+    hospital = models.ForeignKey(
+        'hospitals.Hospital',
+        on_delete=models.PROTECT,
+        related_name='donations'
+    )
+
+    donation_date = models.DateField()
+    expiry_date = models.DateField(null=True, blank=True)
+
+    units_donated = models.PositiveIntegerField(
+        validators=[MinValueValidator(1)]
+    )
+
+    notes = models.TextField(blank=True)
+
+    recorded_by = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+        related_name='recorded_donations'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return (
+            f"{self.donor.user.username} - "
+            f"{self.donation_date} - "
+            f"{self.hospital.name}"
         )

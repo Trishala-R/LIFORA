@@ -68,10 +68,10 @@ class PrescriptionListCreateAPIView(generics.ListCreateAPIView):
 
         medical_record = serializer.validated_data['medical_record']
 
-        if medical_record.hospital_id != doctor.hospital_id:
-            raise PermissionDenied(
-                'This medical record belongs to another hospital.'
-            )
+        if medical_record.doctor_id != doctor.id:
+           raise PermissionDenied(
+                'You can only create prescriptions for your own medical records.'
+        )
 
         prescription = serializer.save()
 

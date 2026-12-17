@@ -11,6 +11,7 @@ class AppointmentAccessPermission(BasePermission):
     allowed_roles = [
         'SUPER_ADMIN',
         'HOSPITAL_ADMIN',
+        'DOCTOR',
         'PATIENT'
     ]
 
@@ -38,6 +39,11 @@ class AppointmentListCreateAPIView(generics.ListCreateAPIView):
                 hospital=user.profile.hospital
             )
 
+        if role == 'DOCTOR':
+            return Appointment.objects.filter(
+                doctor__user=user
+            )
+
         if role == 'PATIENT':
             return Appointment.objects.filter(
                 patient__user=user
@@ -61,6 +67,11 @@ class AppointmentDetailAPIView(generics.RetrieveUpdateAPIView):
         if role == 'HOSPITAL_ADMIN':
             return Appointment.objects.filter(
                 hospital=user.profile.hospital
+            )
+
+        if role == 'DOCTOR':
+            return Appointment.objects.filter(
+                doctor__user=user
             )
 
         if role == 'PATIENT':

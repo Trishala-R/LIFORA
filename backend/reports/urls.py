@@ -3,7 +3,9 @@ from django.urls import path
 
 from .views import (
     ReportLogListCreateAPIView,
-    ReportLogDetailAPIView
+    ReportLogDetailAPIView,
+    SuperAdminDashboardAPIView,
+    SystemReportsAPIView,
 )
 
 urlpatterns = [
@@ -17,5 +19,15 @@ urlpatterns = [
         '<int:pk>/',
         ReportLogDetailAPIView.as_view(),
         name='report-detail'
+    ),
+        path(
+        'super-admin-dashboard/',
+        SuperAdminDashboardAPIView.as_view(),
+        name='super-admin-dashboard'
+    ),
+    path(
+        'system-reports/',
+        SystemReportsAPIView.as_view(),
+        name='system-reports'
     ),
 ]

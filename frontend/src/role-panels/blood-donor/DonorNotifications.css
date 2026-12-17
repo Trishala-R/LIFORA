@@ -1,0 +1,135 @@
+
+.donor-notifications-page {
+  width: 100%;
+}
+
+.donor-notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.donor-notifications-header h2 {
+  color: #123B5D;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.donor-notifications-header p {
+  color: #8795a1;
+  margin: 0;
+}
+
+.donor-notification-refresh {
+  background: white;
+  border: 1px solid #176B87;
+  color: #176B87;
+  border-radius: 9px;
+  padding: 10px 18px;
+}
+
+.donor-notification-list {
+  display: grid;
+  gap: 15px;
+}
+
+.donor-notification-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 13px;
+  background: white;
+  border: 1px solid #e8edf1;
+}
+
+.donor-notification-card.unread {
+  border-left: 4px solid #40A99A;
+  background: #f9fdfc;
+}
+
+.donor-notification-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #EAF5F5;
+  color: #176B87;
+  font-size: 20px;
+}
+
+.donor-notification-content {
+  flex: 1;
+}
+
+.donor-notification-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.donor-notification-title-row h5 {
+  color: #123B5D;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.donor-notification-content p {
+  color: #647586;
+  margin-bottom: 10px;
+}
+
+.donor-notification-content small {
+  color: #8795a1;
+}
+
+.donor-unread-label {
+  color: #24856b;
+  background: #e8f7f1;
+  border-radius: 15px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  height: fit-content;
+}
+
+.donor-notification-empty {
+  background: white;
+  border-radius: 14px;
+  padding: 55px 20px;
+  text-align: center;
+  color: #8795a1;
+}
+
+.donor-notification-empty > i {
+  font-size: 42px;
+  color: #40A99A;
+}
+
+.donor-notification-empty h5 {
+  color: #123B5D;
+  margin-top: 15px;
+}
+
+.donor-notification-empty button {
+  background: #176B87;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+}
+
+@media (max-width: 600px) {
+  .donor-notifications-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .donor-notification-card {
+    padding: 16px;
+  }
+}

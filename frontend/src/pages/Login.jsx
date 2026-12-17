@@ -95,6 +95,10 @@ function Login() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+        <p className="text-center mt-3">
+  Don't have an account?{' '}
+  <Link to="/register">Register here</Link>
+</p>
 
         <div className="text-center mt-4">
           <Link to="/" className="text-decoration-none">

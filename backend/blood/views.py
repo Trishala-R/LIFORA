@@ -9,7 +9,7 @@ from rest_framework import status
 from django.utils import timezone
 from accounts.permissions import IsSuperAdmin, IsBloodDonor, IsHospitalAdmin
 from .models import (
-    BloodDonor, BloodInventory, BloodRequest, DonorResponse, BloodReservation
+    BloodDonor, BloodInventory, BloodRequest, DonorResponse, BloodReservation, Donation
 )
 from .serializers import (
     BloodDonorRegistrationSerializer,
@@ -17,7 +17,8 @@ from .serializers import (
     BloodDonorProfileSerializer,
     BloodInventorySerializer,
     BloodRequestSerializer,
-    DonorResponseSerializer
+    DonorResponseSerializer,
+    DonationSerializer
 )
 # Blood Donor Registration
 class BloodDonorRegistrationAPIView(generics.CreateAPIView):
@@ -27,7 +28,7 @@ class BloodDonorRegistrationAPIView(generics.CreateAPIView):
 class BloodDonorListCreateAPIView(generics.ListAPIView):
     queryset = BloodDonor.objects.all()
     serializer_class = BloodDonorSerializer
-    permission_classes = [IsSuperAdmin]
+    permission_classes = [IsSuperAdmin | IsHospitalAdmin]
 
 class BloodDonorDetailAPIView(generics.RetrieveUpdateAPIView):
     queryset = BloodDonor.objects.all()
@@ -471,3 +472,104 @@ class DonorResponseDetailAPIView(generics.RetrieveUpdateAPIView):
         return DonorResponse.objects.filter(
             donor__user=user
         )
+
+# Donation History API
+
+class DonationListCreateAPIView(generics.ListCreateAPIView):
+
+    serializer_class = DonationSerializer
+
+    def get_permissions(self):
+        if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
+            return [(IsSuperAdmin | IsHospitalAdmin | IsBloodDonor)()]
+
+        return [(IsSuperAdmin | IsHospitalAdmin)()]
+
+    def get_queryset(self):
+        user = self.request.user
+        role = user.profile.role
+
+        queryset = Donation.objects.select_related(
+            'donor',
+            'donor__user',
+            'hospital',
+            'recorded_by'
+        ).order_by('-donation_date', '-created_at')
+
+        if role == 'SUPER_ADMIN':
+            return queryset
+
+        if role == 'HOSPITAL_ADMIN':
+            return queryset.filter(
+                hospital=user.profile.hospital
+            )
+
+        if role == 'BLOOD_DONOR':
+            return queryset.filter(
+                donor__user=user
+            )
+
+        return Donation.objects.none()
+
+    
+    @transaction.atomic
+    def perform_create(self, serializer):
+        user = self.request.user
+
+        # Identify the hospital
+        if user.profile.role == 'HOSPITAL_ADMIN':
+            hospital = user.profile.hospital
+
+            if not hospital:
+                raise ValidationError(
+                    'Your account is not assigned to a hospital.'
+                )
+
+            donation = serializer.save(
+                hospital=hospital,
+                recorded_by=user
+            )
+
+        else:
+            donation = serializer.save(
+                recorded_by=user
+            )
+
+            hospital = donation.hospital
+
+        # Get the donor's blood group
+        blood_group = donation.donor.blood_group
+
+        # Find matching inventory for this hospital,
+        # blood group and expiry date
+        inventory = BloodInventory.objects.select_for_update().filter(
+            hospital=hospital,
+            blood_group=blood_group,
+            expiry_date=donation.expiry_date
+        ).first()
+
+        if inventory:
+            inventory.units_available = (
+                F('units_available') + donation.units_donated
+            )
+            inventory.save(update_fields=['units_available', 'updated_at'])
+            inventory.refresh_from_db()
+        else:
+            BloodInventory.objects.create(
+                hospital=hospital,
+                blood_group=blood_group,
+                units_available=donation.units_donated,
+                units_reserved=0,
+                expiry_date=donation.expiry_date
+            )
+
+        # Update donor's latest donation date
+        donor = donation.donor
+
+        if (
+            donor.last_donation_date is None
+            or donation.donation_date > donor.last_donation_date
+        ):
+            donor.last_donation_date = donation.donation_date
+            donor.save(update_fields=['last_donation_date'])
+

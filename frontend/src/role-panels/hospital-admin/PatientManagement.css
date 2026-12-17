@@ -1,0 +1,144 @@
+
+.patient-management {
+  padding: 24px;
+  color: #123B5D;
+}
+
+.patient-management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.patient-management-header h2 {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.patient-management-header p {
+  color: #718096;
+  margin: 0;
+}
+
+.patient-count {
+  background: #EAF5F5;
+  padding: 12px 22px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.patient-count span {
+  display: block;
+  font-size: 25px;
+  font-weight: 700;
+  color: #176B87;
+}
+
+.patient-count small {
+  color: #718096;
+}
+
+.patient-search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 550px;
+  margin-bottom: 22px;
+}
+
+.patient-search-box i {
+  color: #718096;
+}
+
+.patient-table-card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 3px 15px rgba(18, 59, 93, 0.07);
+}
+
+.patient-table-card th {
+  color: #718096;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.patient-blood-group {
+  background: #EAF5F5;
+  color: #176B87;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.patient-details-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 30, 50, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1050;
+}
+
+.patient-details-card {
+  background: white;
+  width: 100%;
+  max-width: 750px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.patient-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.patient-details-header h4 {
+  font-weight: 700;
+  color: #123B5D;
+}
+
+.patient-details-header p {
+  color: #718096;
+  margin: 0;
+}
+
+.patient-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.patient-details-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.patient-details-grid small {
+  color: #718096;
+}
+
+.patient-details-grid strong {
+  color: #123B5D;
+}
+
+@media (max-width: 600px) {
+  .patient-management-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .patient-details-grid {
+    grid-template-columns: 1fr;
+  }
+}

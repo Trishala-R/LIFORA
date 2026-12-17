@@ -176,7 +176,7 @@ class PatientMedicalHistoryAPIView(generics.ListAPIView):
         elif role == 'DOCTOR':
             return MedicalRecord.objects.filter(
                 patient_id=patient_id,
-                hospital=user.profile.hospital
+                doctor__user=user
             )
 
         elif role == 'PATIENT':

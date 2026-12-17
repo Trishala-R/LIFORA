@@ -7,6 +7,8 @@ from .models import MedicalRecord
 
 class MedicalRecordSerializer(serializers.ModelSerializer):
 
+    patient_name = serializers.SerializerMethodField()
+
     class Meta:
         model = MedicalRecord
         fields = '__all__'
@@ -15,7 +17,16 @@ class MedicalRecordSerializer(serializers.ModelSerializer):
             'created_at',
             'doctor',
             'hospital',
+            'patient_name',
         ]
+
+    def get_patient_name(self, obj):
+        full_name = obj.patient.user.get_full_name().strip()
+
+        if full_name:
+            return full_name
+
+        return obj.patient.user.username
 
     def validate(self, attrs):
         instance = self.instance
@@ -53,13 +64,14 @@ class MedicalRecordSerializer(serializers.ModelSerializer):
         if follow_up_date and visit_date:
             if follow_up_date < visit_date:
                 raise serializers.ValidationError({
-                    'follow_up_date': 'Follow-up date cannot be earlier than visit date.'
+                    'follow_up_date':
+                    'Follow-up date cannot be earlier than visit date.'
                 })
 
-        if instance:
-            if not instance.doctor.is_active:
-                raise serializers.ValidationError({
-                    'doctor': 'Inactive doctors cannot update medical records.'
-                })
+        if instance and not instance.doctor.is_active:
+            raise serializers.ValidationError({
+                'doctor':
+                'Inactive doctors cannot update medical records.'
+            })
 
         return attrs

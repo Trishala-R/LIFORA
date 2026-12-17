@@ -2,13 +2,14 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
 from django.db import transaction
-
+from hospitals.models import Hospital
 from accounts.models import UserProfile
 from .models import (
     BloodDonor,
     BloodInventory,
     BloodRequest,
-    DonorResponse
+    DonorResponse,
+    Donation
 )
 
 
@@ -81,10 +82,27 @@ class BloodDonorRegistrationSerializer(serializers.ModelSerializer):
 
 
 
+
+
 class BloodDonorSerializer(serializers.ModelSerializer):
+    donor_name = serializers.CharField(
+        source='user.username',
+        read_only=True
+    )
+
     class Meta:
         model = BloodDonor
-        fields = '__all__'
+        fields = [
+            'id',
+            'donor_name',
+            'user',
+            'blood_group',
+            'city',
+            'state',
+            'is_available',
+            'last_donation_date',
+            'created_at',
+        ]
 
 
 class BloodDonorProfileSerializer(serializers.ModelSerializer):
@@ -374,4 +392,117 @@ class DonorResponseSerializer(serializers.ModelSerializer):
         instance.save(update_fields=['response', 'responded_at'])
 
         return instance
+
+
+
+
+class DonationSerializer(serializers.ModelSerializer):
+
+    donor = serializers.PrimaryKeyRelatedField(
+        queryset=BloodDonor.objects.all()
+    )
+
+    hospital = serializers.PrimaryKeyRelatedField(
+        queryset=Hospital.objects.all(),
+        required=False
+    )
+
+    expiry_date = serializers.DateField(
+        required=True,
+        allow_null=False
+    )
+
+    donor_name = serializers.CharField(
+        source='donor.user.username',
+        read_only=True
+    )
+
+    hospital_name = serializers.CharField(
+        source='hospital.name',
+        read_only=True
+    )
+
+    hospital_address = serializers.CharField(
+        source='hospital.address',
+        read_only=True
+    )
+
+    hospital_city = serializers.CharField(
+        source='hospital.city',
+        read_only=True
+    )
+
+    hospital_state = serializers.CharField(
+        source='hospital.state',
+        read_only=True
+    )
+
+    hospital_pincode = serializers.CharField(
+        source='hospital.pincode',
+        read_only=True
+    )
+
+    recorded_by_name = serializers.CharField(
+        source='recorded_by.username',
+        read_only=True
+    )
+
+    class Meta:
+        model = Donation
+        fields = [
+            'id',
+            'donor',
+            'donor_name',
+            'hospital',
+            'hospital_name',
+            'hospital_address',
+            'hospital_city',
+            'hospital_state',
+            'hospital_pincode',
+            'donation_date',
+            'expiry_date',
+            'units_donated',
+            'notes',
+            'recorded_by',
+            'recorded_by_name',
+            'created_at',
+        ]
+
+        read_only_fields = [
+            'id',
+            'recorded_by',
+            'created_at',
+        ]
+
+    def validate_donation_date(self, value):
+        from django.utils import timezone
+
+        if value > timezone.localdate():
+            raise serializers.ValidationError(
+                'Donation date cannot be in the future.'
+            )
+
+        return value
+
+    def validate(self, attrs):
+        donation_date = attrs.get(
+            'donation_date',
+            self.instance.donation_date if self.instance else None
+        )
+
+        expiry_date = attrs.get(
+            'expiry_date',
+            self.instance.expiry_date if self.instance else None
+        )
+
+        if donation_date and expiry_date:
+            if expiry_date <= donation_date:
+                raise serializers.ValidationError({
+                    'expiry_date': (
+                        'Expiry date must be after the donation date.'
+                    )
+                })
+
+        return attrs
+
 

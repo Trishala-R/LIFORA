@@ -1,0 +1,142 @@
+
+.blood-donations-page {
+  width: 100%;
+  color: #123b5d;
+}
+
+.blood-donations-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.blood-donations-heading h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.blood-donations-heading p {
+  color: #64748b;
+  margin: 0;
+}
+
+.blood-donation-card {
+  background: #fff;
+  border: 1px solid #e3ebf2;
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 760px;
+  box-shadow: 0 4px 16px rgba(18, 59, 93, 0.05);
+}
+
+.blood-donation-card h5 {
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.blood-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.blood-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.blood-form-group label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.blood-form-group input,
+.blood-form-group select,
+.blood-form-group textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d5e0e8;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #123b5d;
+}
+
+.blood-form-group input:focus,
+.blood-form-group select:focus,
+.blood-form-group textarea:focus {
+  border-color: #176b87;
+  box-shadow: 0 0 0 3px rgba(23, 107, 135, 0.1);
+}
+
+.blood-form-group small {
+  color: #64748b;
+}
+
+.blood-submit-btn,
+.blood-refresh-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blood-submit-btn {
+  background: #176b87;
+  color: #fff;
+}
+
+.blood-submit-btn:hover,
+.blood-refresh-btn:hover {
+  opacity: 0.9;
+}
+
+.blood-submit-btn:disabled,
+.blood-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.blood-refresh-btn {
+  background: #eaf5f5;
+  color: #176b87;
+}
+
+.blood-message {
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.blood-error {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.blood-success {
+  background: #eaf7ef;
+  color: #18794e;
+}
+
+.blood-loading {
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .blood-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .blood-donation-card {
+    padding: 18px;
+  }
+}

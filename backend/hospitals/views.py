@@ -1,6 +1,8 @@
 
 from rest_framework import generics
-from accounts.permissions import IsAdminRole, IsSuperAdmin
+from rest_framework.permissions import IsAuthenticated
+
+from accounts.permissions import IsSuperAdmin
 from .models import Hospital
 from .serializers import HospitalSerializer
 
@@ -10,23 +12,16 @@ class HospitalListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = HospitalSerializer
 
     def get_permissions(self):
+        # All logged-in users can view hospitals.
         if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
-            return [IsAdminRole()]
+            return [IsAuthenticated()]
+
+        # Only Super Admin can create hospitals.
         return [IsSuperAdmin()]
 
     def get_queryset(self):
-        user = self.request.user
-
-        if user.profile.role == 'SUPER_ADMIN':
-            return Hospital.objects.all()
-
-        if user.profile.role == 'HOSPITAL_ADMIN':
-            if user.profile.hospital:
-                return Hospital.objects.filter(
-                    id=user.profile.hospital.id
-                )
-
-        return Hospital.objects.none()
+        # Show all hospitals to logged-in users.
+        return Hospital.objects.all()
 
 
 class HospitalDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
@@ -34,20 +29,13 @@ class HospitalDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = HospitalSerializer
 
     def get_permissions(self):
+        # All logged-in users can view hospital details.
         if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
-            return [IsAdminRole()]
+            return [IsAuthenticated()]
+
+        # Only Super Admin can update or delete hospitals.
         return [IsSuperAdmin()]
 
     def get_queryset(self):
-        user = self.request.user
-
-        if user.profile.role == 'SUPER_ADMIN':
-            return Hospital.objects.all()
-
-        if user.profile.role == 'HOSPITAL_ADMIN':
-            if user.profile.hospital:
-                return Hospital.objects.filter(
-                    id=user.profile.hospital.id
-                )
-
-        return Hospital.objects.none()
+        # Allow users to view details of any hospital.
+        return Hospital.objects.all()

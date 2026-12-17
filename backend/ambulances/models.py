@@ -1,6 +1,7 @@
 from django.db import models
 from hospitals.models import Hospital
 from emergency.models import EmergencyCase
+from patients.models import Patient
 
 
 class Ambulance(models.Model):
@@ -125,6 +126,13 @@ class AmbulanceRequest(models.Model):
 
     requester_name = models.CharField(max_length=150)
     requester_phone = models.CharField(max_length=15)
+    patient = models.ForeignKey(
+    Patient,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name='ambulance_requests'
+   )
 
     emergency_type = models.CharField(
         max_length=20,

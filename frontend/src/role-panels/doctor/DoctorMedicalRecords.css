@@ -1,0 +1,463 @@
+
+/* =====================================
+   LIFORA - DOCTOR MEDICAL RECORDS
+===================================== */
+
+.doctor-records-page {
+  width: 100%;
+  padding: 24px;
+  background: #f7f9fc;
+  min-height: 100vh;
+  color: #123b5d;
+}
+
+/* PAGE HEADING */
+
+.records-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.records-eyebrow {
+  color: #40a99a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.records-page-heading h2 {
+  font-size: 28px;
+  font-weight: 750;
+  margin: 7px 0;
+  color: #123b5d;
+}
+
+.records-page-heading p {
+  color: #718096;
+  margin: 0;
+  font-size: 14px;
+}
+
+.records-heading-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #eaf5f5;
+  color: #176b87;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SUMMARY CARDS */
+
+.records-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.records-summary-card {
+  background: #ffffff;
+  border: 1px solid #e8eef4;
+  border-radius: 15px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 15px rgba(18, 59, 93, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.records-summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(18, 59, 93, 0.08);
+}
+
+.records-summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.records-summary-icon.blue {
+  background: #e9f2fb;
+  color: #176b87;
+}
+
+.records-summary-icon.teal {
+  background: #e5f6f2;
+  color: #269b88;
+}
+
+.records-summary-icon.purple {
+  background: #f0edff;
+  color: #7965c5;
+}
+
+.records-summary-card span {
+  color: #718096;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.records-summary-card h3 {
+  color: #123b5d;
+  font-size: 27px;
+  font-weight: 750;
+  margin: 5px 0;
+}
+
+.records-summary-card small {
+  color: #9aa7b5;
+  font-size: 11px;
+}
+
+.records-summary-card .latest-visit-value {
+  font-size: 20px;
+}
+
+/* RECORDS CONTENT */
+
+.records-content-section {
+  background: #ffffff;
+  border: 1px solid #e8eef4;
+  border-radius: 17px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(18, 59, 93, 0.035);
+}
+
+.records-content-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.records-content-heading h3 {
+  font-size: 19px;
+  color: #123b5d;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.records-content-heading p {
+  color: #8492a2;
+  font-size: 13px;
+  margin: 0;
+}
+
+.records-count {
+  background: #eaf5f5;
+  color: #176b87;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* SEARCH */
+
+.records-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #f8fafc;
+  border: 1px solid #e3eaf1;
+  border-radius: 10px;
+  padding: 0 15px;
+  margin-bottom: 23px;
+  height: 48px;
+  color: #8293a5;
+}
+
+.records-search-wrapper:focus-within {
+  border-color: #40a99a;
+  box-shadow: 0 0 0 3px rgba(64, 169, 154, 0.1);
+}
+
+.records-search-wrapper input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  color: #123b5d;
+  font-size: 13px;
+}
+
+.records-search-wrapper input::placeholder {
+  color: #9aa7b5;
+}
+
+/* RECORD LIST */
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.medical-record-card {
+  border: 1px solid #e8eef4;
+  border-radius: 14px;
+  padding: 22px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.medical-record-card:hover {
+  border-color: #b9ded8;
+  box-shadow: 0 5px 18px rgba(18, 59, 93, 0.055);
+}
+
+.medical-record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.record-number {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.record-file-icon {
+  width: 40px;
+  height: 40px;
+  background: #eaf5f5;
+  color: #176b87;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-number span,
+.record-followup span {
+  display: block;
+  color: #91a0af;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+.record-number strong {
+  color: #123b5d;
+  font-size: 13px;
+}
+
+.record-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.record-status.scheduled {
+  background: #e6f6f1;
+  color: #238a76;
+}
+
+.record-status.completed {
+  background: #edf2f7;
+  color: #63758a;
+}
+
+/* MAIN RECORD INFORMATION */
+
+.record-main-info h3 {
+  color: #123b5d;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 13px;
+}
+
+.record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.record-meta span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #718096;
+  font-size: 12px;
+}
+
+.record-meta svg {
+  color: #40a99a;
+}
+
+/* SYMPTOMS AND TREATMENT */
+
+.record-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.record-detail-item {
+  background: #f8fafc;
+  border-radius: 11px;
+  padding: 16px;
+}
+
+.record-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: #176b87;
+}
+
+.record-detail-title strong {
+  font-size: 12px;
+  color: #123b5d;
+}
+
+.record-detail-item p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* FOLLOW-UP */
+
+.record-followup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #eaf5f5;
+  border: 1px solid #d9efeb;
+  padding: 13px 15px;
+  border-radius: 10px;
+}
+
+.followup-icon {
+  width: 35px;
+  height: 35px;
+  background: #ffffff;
+  color: #269b88;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-followup strong {
+  display: block;
+  color: #176b87;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.followup-arrow {
+  margin-left: auto;
+  color: #40a99a;
+}
+
+/* EMPTY STATE */
+
+.records-empty-state {
+  text-align: center;
+  padding: 55px 20px;
+  color: #8b9aab;
+}
+
+.records-empty-state svg {
+  color: #40a99a;
+  margin-bottom: 12px;
+}
+
+.records-empty-state h4 {
+  color: #123b5d;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.records-empty-state p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .records-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .records-summary-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .doctor-records-page {
+    padding: 15px;
+  }
+
+  .records-page-heading h2 {
+    font-size: 23px;
+  }
+
+  .records-heading-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .records-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .records-summary-card:last-child {
+    grid-column: auto;
+  }
+
+  .records-content-section {
+    padding: 16px;
+  }
+
+  .records-content-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .record-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .medical-record-card {
+    padding: 16px;
+  }
+
+  .medical-record-top {
+    align-items: flex-start;
+  }
+
+  .record-status {
+    font-size: 10px;
+  }
+
+  .record-meta {
+    gap: 12px;
+    flex-direction: column;
+  }
+}

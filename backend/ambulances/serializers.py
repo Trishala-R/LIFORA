@@ -1,5 +1,6 @@
 
 from rest_framework import serializers
+
 from .models import Ambulance, AmbulanceRequest, EmergencyIncident
 
 
@@ -45,6 +46,7 @@ class AmbulanceRequestSerializer(serializers.ModelSerializer):
         model = AmbulanceRequest
         fields = [
             'id',
+            'patient',
             'requester_name',
             'requester_phone',
             'emergency_type',
@@ -59,6 +61,7 @@ class AmbulanceRequestSerializer(serializers.ModelSerializer):
 
         read_only_fields = [
             'id',
+            'patient',
             'incident',
             'ambulance',
             'status',
@@ -81,8 +84,10 @@ class AmbulanceRequestManagementSerializer(serializers.ModelSerializer):
     class Meta:
         model = AmbulanceRequest
         fields = '__all__'
+
         read_only_fields = [
             'id',
+            'patient',
             'requester_name',
             'requester_phone',
             'emergency_type',
@@ -99,6 +104,7 @@ class AmbulanceRequestManagementSerializer(serializers.ModelSerializer):
             'incident',
             self.instance.incident if self.instance else None
         )
+
         ambulance = attrs.get(
             'ambulance',
             self.instance.ambulance if self.instance else None
@@ -117,12 +123,12 @@ class AmbulanceRequestManagementSerializer(serializers.ModelSerializer):
         return attrs
 
 
-
 class EmergencyIncidentSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = EmergencyIncident
         fields = '__all__'
+
         read_only_fields = [
             'id',
             'created_at',
@@ -167,4 +173,3 @@ class EmergencyIncidentSerializer(serializers.ModelSerializer):
             })
 
         return attrs
-

@@ -1,43 +1,18 @@
 
-import { Routes, Route, Link } from 'react-router-dom'
-import { useAuth } from './context/useAuth'
+import { Routes, Route, Link, Navigate } from 'react-router-dom'
+
 import Login from './pages/Login'
+import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
-
-function Home() {
-  const { user, isAuthenticated, logout } = useAuth()
-
-  return (
-    <div className="container py-5">
-      <h1 className="fw-bold text-primary">LIFORA</h1>
-      <p>Integrated Healthcare Support Platform</p>
-
-      <hr />
-
-      {isAuthenticated ? (
-        <>
-          <h4>Welcome, {user.username}!</h4>
-          <p>Your role: {user.role}</p>
-
-          <Link to="/dashboard" className="btn btn-primary me-2">
-            Open Dashboard
-          </Link>
-
-          <button className="btn btn-danger" onClick={logout}>
-            Logout
-          </button>
-        </>
-      ) : (
-        <>
-          <p>Welcome to your connected healthcare platform.</p>
-          <Link to="/login" className="btn btn-primary">
-            Login
-          </Link>
-        </>
-      )}
-    </div>
-  )
-}
+import Home from './pages/Home'
+import FindHospitals from './pages/FindHospitals'
+import HospitalDetails from './pages/HospitalDetails'
+import HospitalDepartments from './pages/HospitalDepartments'
+import DoctorsList from './pages/DoctorsList'
+import EmergencySupport from './pages/EmergencySupport'
+import MedicalRecords from './pages/MedicalRecords'
+import ProtectedRoute from './components/ProtectedRoute'
+import Prescriptions from './pages/Prescriptions'
 
 function NotFound() {
   return (
@@ -51,9 +26,53 @@ function NotFound() {
 function App() {
   return (
     <Routes>
+      {/* Public pages */}
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/dashboard" element={<Dashboard />} />
+
+      {/* Public pages */}
+<Route path="/" element={<Home />} />
+<Route path="/login" element={<Login />} />
+<Route path="/register" element={<Register />} />
+
+      {/* Protected pages */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+
+        {/* Doctor dashboard */}
+        <Route
+          path="/dashboard/doctor"
+          element={<Navigate to="/dashboard/doctor/overview" replace />}
+        />
+
+        <Route
+          path="/dashboard/doctor/:section"
+          element={<Dashboard />}
+        />
+
+        {/* Hospital pages */}
+        <Route path="/find-hospitals" element={<FindHospitals />} />
+        <Route path="/hospital/:hospitalId" element={<HospitalDetails />} />
+        <Route
+          path="/hospital/:hospitalId/departments"
+          element={<HospitalDepartments />}
+        />
+        <Route
+          path="/hospital/:hospitalId/departments/:departmentId/doctors"
+          element={<DoctorsList />}
+        />
+
+        {/* Emergency support */}
+        <Route path="/emergency-support" element={<EmergencySupport />} />
+
+        {/* Patient medical records */}
+        <Route path="/medical-records" element={<MedicalRecords />} />
+
+        {/* Prescriptions */}
+        <Route path="/prescriptions" element={<Prescriptions />} />
+      </Route>
+
+      {/* Not found */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   )

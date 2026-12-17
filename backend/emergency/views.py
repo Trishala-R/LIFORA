@@ -1,7 +1,14 @@
+
 from rest_framework import generics
 from rest_framework.permissions import BasePermission
 
-from accounts.permissions import IsSuperAdmin, IsHospitalAdmin, IsDoctor
+from accounts.permissions import (
+    IsSuperAdmin,
+    IsHospitalAdmin,
+    IsDoctor,
+    IsPatient,
+)
+
 from .models import EmergencyCase
 from .serializers import EmergencyCaseSerializer
 
@@ -10,24 +17,44 @@ class EmergencyCaseListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = EmergencyCaseSerializer
 
     def get_permissions(self):
-        if self.request.method == 'GET':
-            return [(IsSuperAdmin | IsHospitalAdmin | IsDoctor)()]
-        return [(IsSuperAdmin | IsHospitalAdmin)()]
+        if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
+            return [
+                (
+                    IsSuperAdmin
+                    | IsHospitalAdmin
+                    | IsDoctor
+                    | IsPatient
+                )()
+            ]
+
+        return [
+            (
+                IsSuperAdmin
+                | IsHospitalAdmin
+                | IsPatient
+            )()
+        ]
 
     def get_queryset(self):
         user = self.request.user
+        role = user.profile.role
 
-        if user.profile.role == 'SUPER_ADMIN':
+        if role == 'SUPER_ADMIN':
             return EmergencyCase.objects.all()
 
-        elif user.profile.role == 'HOSPITAL_ADMIN':
+        if role == 'HOSPITAL_ADMIN':
             return EmergencyCase.objects.filter(
                 hospital=user.profile.hospital
             )
 
-        elif user.profile.role == 'DOCTOR':
+        if role == 'DOCTOR':
             return EmergencyCase.objects.filter(
                 assigned_doctor__user=user
+            )
+
+        if role == 'PATIENT':
+            return EmergencyCase.objects.filter(
+                patient=user.patient_profile
             )
 
         return EmergencyCase.objects.none()
@@ -45,22 +72,44 @@ class EmergencyCaseDetailAPIView(generics.RetrieveUpdateAPIView):
     serializer_class = EmergencyCaseSerializer
 
     def get_permissions(self):
-        return [(IsSuperAdmin | IsHospitalAdmin | IsDoctor)()]
+        if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
+            return [
+                (
+                    IsSuperAdmin
+                    | IsHospitalAdmin
+                    | IsDoctor
+                    | IsPatient
+                )()
+            ]
+
+        return [
+            (
+                IsSuperAdmin
+                | IsHospitalAdmin
+                | IsDoctor
+            )()
+        ]
 
     def get_queryset(self):
         user = self.request.user
+        role = user.profile.role
 
-        if user.profile.role == 'SUPER_ADMIN':
+        if role == 'SUPER_ADMIN':
             return EmergencyCase.objects.all()
 
-        elif user.profile.role == 'HOSPITAL_ADMIN':
+        if role == 'HOSPITAL_ADMIN':
             return EmergencyCase.objects.filter(
                 hospital=user.profile.hospital
             )
 
-        elif user.profile.role == 'DOCTOR':
+        if role == 'DOCTOR':
             return EmergencyCase.objects.filter(
                 assigned_doctor__user=user
+            )
+
+        if role == 'PATIENT':
+            return EmergencyCase.objects.filter(
+                patient=user.patient_profile
             )
 
         return EmergencyCase.objects.none()
