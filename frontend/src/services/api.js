@@ -1,5 +1,5 @@
 
-const API_BASE_URL = '/api/'
+const API_BASE_URL = 'https://lifora-production.up.railway.app/api/'
 
 // =====================================
 // AUTHENTICATION
