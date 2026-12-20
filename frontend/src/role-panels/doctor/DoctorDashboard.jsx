@@ -21,6 +21,9 @@ import {
   getEmergencyCases,
   updateAppointment,
   createMedicalRecord,
+  createDoctorAvailability,
+  updateDoctorAvailability,
+  deleteDoctorAvailability,
 } from '../../services/api'
 
 // Doctor dashboard services
@@ -242,6 +245,18 @@ function DoctorDashboard() {
   const [records, setRecords] = useState([])
   const [prescriptions, setPrescriptions] = useState([])
   const [availability, setAvailability] = useState([])
+  // Availability form state
+const [availabilityForm, setAvailabilityForm] = useState({
+  weekday: 'MON',
+  start_time: '09:00',
+  end_time: '12:00',
+  slot_duration: 30,
+  is_available: true,
+})
+
+const [editingAvailabilityId, setEditingAvailabilityId] = useState(null)
+const [availabilitySaving, setAvailabilitySaving] = useState(false)
+const [availabilityMessage, setAvailabilityMessage] = useState('')
   const [emergencyCases, setEmergencyCases] = useState([])
 
   // Loading and error states
@@ -449,6 +464,82 @@ function DoctorDashboard() {
     }
   }
 
+  // Create or update doctor availability
+const handleAvailabilitySubmit = async (event) => {
+  event.preventDefault()
+  setAvailabilitySaving(true)
+  setAvailabilityMessage('')
+
+  try {
+    const payload = {
+      ...availabilityForm,
+      slot_duration: Number(availabilityForm.slot_duration),
+    }
+
+    if (editingAvailabilityId) {
+      await updateDoctorAvailability(editingAvailabilityId, payload)
+      setAvailabilityMessage('Availability updated successfully.')
+    } else {
+      await createDoctorAvailability(payload)
+      setAvailabilityMessage('Availability created successfully.')
+    }
+
+    setAvailabilityForm({
+      weekday: 'MON',
+      start_time: '09:00',
+      end_time: '12:00',
+      slot_duration: 30,
+      is_available: true,
+    })
+
+    setEditingAvailabilityId(null)
+
+    await loadDashboard(true)
+  } catch (err) {
+    setAvailabilityMessage(
+      err.message || 'Unable to save availability.'
+    )
+  } finally {
+    setAvailabilitySaving(false)
+  }
+}
+
+// Edit availability
+const handleEditAvailability = (item) => {
+  setEditingAvailabilityId(item.id)
+
+  setAvailabilityForm({
+    weekday: item.weekday,
+    start_time: item.start_time?.slice(0, 5) || '09:00',
+    end_time: item.end_time?.slice(0, 5) || '12:00',
+    slot_duration: item.slot_duration || 30,
+    is_available: item.is_available,
+  })
+
+  setAvailabilityMessage('')
+}
+
+// Delete availability
+const handleDeleteAvailability = async (id) => {
+  const confirmed = window.confirm(
+    'Are you sure you want to delete this availability schedule?'
+  )
+
+  if (!confirmed) return
+
+  setAvailabilityMessage('')
+
+  try {
+    await deleteDoctorAvailability(id)
+    setAvailabilityMessage('Availability deleted successfully.')
+    await loadDashboard(true)
+  } catch (err) {
+    setAvailabilityMessage(
+      err.message || 'Unable to delete availability.'
+    )
+  }
+}
+
   // Dashboard statistics
   const stats = [
     {
@@ -507,55 +598,230 @@ function DoctorDashboard() {
 
 
   // Availability section
-  const renderAvailability = () => (
-    <>
-      <div className="doctor-section-heading">
-        <div>
-          <h3>My Availability</h3>
-          <p>Your currently configured consultation time slots.</p>
+  
+// Availability section
+const renderAvailability = () => (
+  <>
+    <div className="doctor-section-heading">
+      <div>
+        <h3>My Availability</h3>
+        <p>Create and manage your consultation schedules.</p>
+      </div>
+    </div>
+
+    <form
+      className="doctor-availability-form card p-4 mb-4"
+      onSubmit={handleAvailabilitySubmit}
+    >
+      <h5>
+        {editingAvailabilityId
+          ? 'Edit Availability'
+          : 'Add New Availability'}
+      </h5>
+
+      {availabilityMessage && (
+        <div className="alert alert-info">
+          {availabilityMessage}
+        </div>
+      )}
+
+      <div className="row g-3">
+        <div className="col-md-6">
+          <label className="form-label">Weekday</label>
+          <select
+            className="form-select"
+            value={availabilityForm.weekday}
+            onChange={(e) =>
+              setAvailabilityForm({
+                ...availabilityForm,
+                weekday: e.target.value,
+              })
+            }
+            required
+          >
+            {[
+              ['MON', 'Monday'],
+              ['TUE', 'Tuesday'],
+              ['WED', 'Wednesday'],
+              ['THU', 'Thursday'],
+              ['FRI', 'Friday'],
+              ['SAT', 'Saturday'],
+              ['SUN', 'Sunday'],
+            ].map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="col-md-6">
+          <label className="form-label">Slot Duration (minutes)</label>
+          <input
+            type="number"
+            className="form-control"
+            min="10"
+            max="120"
+            value={availabilityForm.slot_duration}
+            onChange={(e) =>
+              setAvailabilityForm({
+                ...availabilityForm,
+                slot_duration: e.target.value,
+              })
+            }
+            required
+          />
+        </div>
+
+        <div className="col-md-6">
+          <label className="form-label">Start Time</label>
+          <input
+            type="time"
+            className="form-control"
+            value={availabilityForm.start_time}
+            onChange={(e) =>
+              setAvailabilityForm({
+                ...availabilityForm,
+                start_time: e.target.value,
+              })
+            }
+            required
+          />
+        </div>
+
+        <div className="col-md-6">
+          <label className="form-label">End Time</label>
+          <input
+            type="time"
+            className="form-control"
+            value={availabilityForm.end_time}
+            onChange={(e) =>
+              setAvailabilityForm({
+                ...availabilityForm,
+                end_time: e.target.value,
+              })
+            }
+            required
+          />
+        </div>
+
+        <div className="col-12">
+          <div className="form-check">
+            <input
+              type="checkbox"
+              className="form-check-input"
+              id="availabilityActive"
+              checked={availabilityForm.is_available}
+              onChange={(e) =>
+                setAvailabilityForm({
+                  ...availabilityForm,
+                  is_available: e.target.checked,
+                })
+              }
+            />
+            <label
+              className="form-check-label"
+              htmlFor="availabilityActive"
+            >
+              Available for appointments
+            </label>
+          </div>
         </div>
       </div>
 
-      <DataTable
-        rows={availability}
-        emptyTitle="No availability schedules"
-        emptyMessage="Your consultation schedules will appear here."
-        columns={[
-          {
-            label: 'Day',
-            render: (item) => item.weekday || item.day || '—',
-          },
-          {
-            label: 'Start Time',
-            render: (item) => formatTime(item.start_time),
-          },
-          {
-            label: 'End Time',
-            render: (item) => formatTime(item.end_time),
-          },
-          {
-            label: 'Slot Duration',
-            render: (item) =>
-              `${item.slot_duration || item.slot_duration_minutes || '—'} minutes`,
-          },
-          {
-            label: 'Availability',
-            render: (item) => (
-              <StatusBadge
-                status={item.is_available ? 'AVAILABLE' : 'UNAVAILABLE'}
-              />
-            ),
-          },
-        ]}
-      />
+      <div className="mt-3 d-flex gap-2">
+        <button
+          type="submit"
+          className="btn btn-primary"
+          disabled={availabilitySaving}
+        >
+          {availabilitySaving
+            ? 'Saving...'
+            : editingAvailabilityId
+              ? 'Update Schedule'
+              : 'Add Schedule'}
+        </button>
 
-      <div className="doctor-information-note">
-        <i className="bi bi-info-circle" />
-        Availability editing will be enabled after the backend is updated
-        to ensure doctors can manage only their own schedules.
+        {editingAvailabilityId && (
+          <button
+            type="button"
+            className="btn btn-outline-secondary"
+            onClick={() => {
+              setEditingAvailabilityId(null)
+              setAvailabilityForm({
+                weekday: 'MON',
+                start_time: '09:00',
+                end_time: '12:00',
+                slot_duration: 30,
+                is_available: true,
+              })
+              setAvailabilityMessage('')
+            }}
+          >
+            Cancel
+          </button>
+        )}
       </div>
-    </>
-  )
+    </form>
+
+    <h5 className="mb-3">My Consultation Schedules</h5>
+
+    <DataTable
+      rows={availability}
+      emptyTitle="No availability schedules"
+      emptyMessage="Your consultation schedules will appear here."
+      columns={[
+        {
+          label: 'Day',
+          render: (item) => item.weekday || '—',
+        },
+        {
+          label: 'Start Time',
+          render: (item) => formatTime(item.start_time),
+        },
+        {
+          label: 'End Time',
+          render: (item) => formatTime(item.end_time),
+        },
+        {
+          label: 'Slot Duration',
+          render: (item) => `${item.slot_duration || '—'} minutes`,
+        },
+        {
+          label: 'Availability',
+          render: (item) => (
+            <StatusBadge
+              status={item.is_available ? 'AVAILABLE' : 'UNAVAILABLE'}
+            />
+          ),
+        },
+        {
+          label: 'Actions',
+          render: (item) => (
+            <div className="d-flex gap-2">
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-primary"
+                onClick={() => handleEditAvailability(item)}
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-danger"
+                onClick={() => handleDeleteAvailability(item.id)}
+              >
+                Delete
+              </button>
+            </div>
+          ),
+        },
+      ]}
+    />
+  </>
+)
+
 
   // Emergency section
   const renderEmergency = () => (

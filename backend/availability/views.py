@@ -1,15 +1,15 @@
+
 from datetime import datetime, timedelta
+
 from django.utils import timezone
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework import status
+from rest_framework import status, generics
+from rest_framework.permissions import IsAuthenticated
 
 from appointments.models import Appointment
 from doctors.models import Doctor
-from rest_framework import generics
-from rest_framework.permissions import IsAuthenticated
-
-from accounts.permissions import IsAdminRole
+from accounts.permissions import IsAdminRole, IsDoctor
 from .models import DoctorAvailability
 from .serializers import DoctorAvailabilitySerializer
 
@@ -22,25 +22,26 @@ class DoctorAvailabilityListCreateAPIView(generics.ListCreateAPIView):
         if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
             return [IsAuthenticated()]
 
-        return [IsAdminRole()]
+        return [IsAdminRole() | IsDoctor()]
 
     def get_queryset(self):
         user = self.request.user
+        role = user.profile.role
 
-        if user.profile.role == 'SUPER_ADMIN':
+        if role == 'SUPER_ADMIN':
+            return DoctorAvailability.objects.all()
+
+        if role == 'HOSPITAL_ADMIN':
             return DoctorAvailability.objects.filter(
-                is_available=True
+                doctor__hospital=user.profile.hospital
             )
 
-        if user.profile.role == 'HOSPITAL_ADMIN':
-            if user.profile.hospital:
-                return DoctorAvailability.objects.filter(
-                    doctor__hospital=user.profile.hospital
-                )
+        if role == 'DOCTOR':
+            return DoctorAvailability.objects.filter(
+                doctor__user=user
+            )
 
-        return DoctorAvailability.objects.filter(
-            is_available=True
-        )
+        return DoctorAvailability.objects.none()
 
 
 class DoctorAvailabilityDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
@@ -51,23 +52,30 @@ class DoctorAvailabilityDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
         if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
             return [IsAuthenticated()]
 
-        return [IsAdminRole()]
+        return [IsAdminRole() | IsDoctor()]
 
     def get_queryset(self):
         user = self.request.user
+        role = user.profile.role
 
-        if user.profile.role == 'SUPER_ADMIN':
+        if role == 'SUPER_ADMIN':
             return DoctorAvailability.objects.all()
 
-        if user.profile.role == 'HOSPITAL_ADMIN':
-            if user.profile.hospital:
-                return DoctorAvailability.objects.filter(
-                    doctor__hospital=user.profile.hospital
-                )
+        if role == 'HOSPITAL_ADMIN':
+            return DoctorAvailability.objects.filter(
+                doctor__hospital=user.profile.hospital
+            )
+
+        if role == 'DOCTOR':
+            return DoctorAvailability.objects.filter(
+                doctor__user=user
+            )
 
         return DoctorAvailability.objects.none()
 
+
 class DoctorAvailableSlotsAPIView(APIView):
+
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
@@ -163,6 +171,7 @@ class DoctorAvailableSlotsAPIView(APIView):
             while start + timedelta(
                 minutes=schedule.slot_duration
             ) <= end:
+
                 slot_time = start.time()
 
                 is_past = (

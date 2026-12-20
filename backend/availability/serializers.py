@@ -29,6 +29,17 @@ class DoctorAvailabilitySerializer(serializers.ModelSerializer):
                         "You can manage availability only for doctors in your hospital."
                     )
 
+            elif role == 'DOCTOR':
+                if doctor.user_id != request.user.id:
+                    raise serializers.ValidationError(
+                        "You can manage only your own availability."
+                    )
+
+            elif role != 'SUPER_ADMIN':
+                raise serializers.ValidationError(
+                    "You do not have permission to manage availability."
+                )
+
         return doctor
 
     def validate(self, attrs):
@@ -76,6 +87,7 @@ class DoctorAvailabilitySerializer(serializers.ModelSerializer):
             })
 
         if doctor and weekday and start_time and end_time and is_available:
+
             overlapping = DoctorAvailability.objects.filter(
                 doctor=doctor,
                 weekday=weekday,
@@ -100,6 +112,7 @@ class DoctorAvailabilitySerializer(serializers.ModelSerializer):
         return availability
 
     def update(self, instance, validated_data):
+
         for attr, value in validated_data.items():
             setattr(instance, attr, value)
 

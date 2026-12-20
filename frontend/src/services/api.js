@@ -264,11 +264,29 @@ export const reviewMedicationCourseReport = (id, reviewData) =>
 // DOCTOR AVAILABILITY
 // =====================================
 
+// =====================================
+// DOCTOR AVAILABILITY
+// =====================================
+
 export const getDoctorAvailability = () =>
   apiRequest('availability/')
 
-// Doctor availability write actions are intentionally
-// not added until backend ownership permissions are fixed.
+export const createDoctorAvailability = (availabilityData) =>
+  apiRequest('availability/', {
+    method: 'POST',
+    body: JSON.stringify(availabilityData),
+  })
+
+export const updateDoctorAvailability = (id, availabilityData) =>
+  apiRequest(`availability/${id}/`, {
+    method: 'PATCH',
+    body: JSON.stringify(availabilityData),
+  })
+
+export const deleteDoctorAvailability = (id) =>
+  apiRequest(`availability/${id}/`, {
+    method: 'DELETE',
+  })
 
 // =====================================
 // EMERGENCY CASES

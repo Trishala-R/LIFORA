@@ -4,6 +4,7 @@ import { useAuth } from '../context/useAuth'
 import DoctorDashboard from '../role-panels/doctor/DoctorDashboard'
 import DepartmentManagement from '../role-panels/hospital-admin/DepartmentManagement'
 import DoctorManagement from '../role-panels/hospital-admin/DoctorManagement'
+import DoctorAvailabilityManagement from '../role-panels/hospital-admin/DoctorAvailabilityManagement'
 import PatientManagement from '../role-panels/hospital-admin/PatientManagement'
 import AppointmentManagement from '../role-panels/hospital-admin/AppointmentManagement'
 import BedsAmbulancesManagement from '../role-panels/hospital-admin/BedsAmbulancesManagement'
@@ -37,7 +38,7 @@ const dashboardDetails = {
   HOSPITAL_ADMIN: {
     title: 'Hospital Admin Dashboard',
     description: 'Manage your hospital and its daily operations.',
-    modules: ['Departments', 'Doctors', 'Patients', 'Appointments', 'Beds and Ambulances', 'Hospital Reports', 'Record Blood Donation', 'Blood Inventory'],
+    modules: ['Departments', 'Doctors', 'Patients', 'Appointments', 'Doctor Availability', 'Beds and Ambulances', 'Hospital Reports', 'Record Blood Donation', 'Blood Inventory'],
   },
   DOCTOR: {
     title: 'Doctor Dashboard',
@@ -556,8 +557,23 @@ onClick={() => setActiveModule('Dashboard')}
       Back to Dashboard
     </button>
 
-    <AppointmentManagement />
+   <AppointmentManagement />
   </>
+) : user.role === 'HOSPITAL_ADMIN' &&
+  activeModule === 'Doctor Availability' ? (
+  <>
+    <button
+      type="button"
+      className="btn btn-outline-primary mb-3"
+      onClick={() => setActiveModule('Dashboard')}
+    >
+      <i className="bi bi-arrow-left me-2"></i>
+      Back to Dashboard
+    </button>
+
+    <DoctorAvailabilityManagement />
+  </>
+
 ) : user.role === 'HOSPITAL_ADMIN' &&
   activeModule === 'Beds and Ambulances' ? (
   <>
@@ -572,8 +588,9 @@ onClick={() => setActiveModule('Dashboard')}
 
     <BedsAmbulancesManagement />
   </>
-  ) : user.role === 'HOSPITAL_ADMIN' &&
+) : user.role === 'HOSPITAL_ADMIN' &&
   activeModule === 'Hospital Reports' ? (
+
   <>
     <button
       type="button"
