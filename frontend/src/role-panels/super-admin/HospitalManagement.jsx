@@ -13,6 +13,10 @@ const emptyForm = {
   email: '',
   registration_number: '',
   established_date: '',
+
+  admin_username: '',
+  admin_password: '',
+  admin_phone: '',
 }
 
 function HospitalManagement() {
@@ -814,6 +818,64 @@ function HospitalManagement() {
                   </div>
                 </div>
               </div>
+
+
+{!editingHospital && (
+  <>
+    <div className="col-12 mt-4">
+      <hr />
+      <h6 className="fw-bold" style={{ color: '#123B5D' }}>
+        Hospital Admin Account
+      </h6>
+      <p className="text-muted small">
+        Create login credentials for this hospital's administrator.
+      </p>
+    </div>
+
+    <div className="col-md-6">
+      <label className="form-label fw-semibold">
+        Admin Username
+      </label>
+      <input
+        type="text"
+        name="admin_username"
+        className="form-control"
+        value={formData.admin_username}
+        onChange={handleChange}
+        required
+      />
+    </div>
+
+    <div className="col-md-6">
+      <label className="form-label fw-semibold">
+        Temporary Password
+      </label>
+      <input
+        type="password"
+        name="admin_password"
+        className="form-control"
+        value={formData.admin_password}
+        onChange={handleChange}
+        minLength={8}
+        required
+      />
+    </div>
+
+    <div className="col-md-6">
+      <label className="form-label fw-semibold">
+        Admin Phone Number
+      </label>
+      <input
+        type="tel"
+        name="admin_phone"
+        className="form-control"
+        value={formData.admin_phone}
+        onChange={handleChange}
+      />
+    </div>
+  </>
+)}
+
 
               <div className="p-4 border-top d-flex justify-content-end gap-2">
                 <button
