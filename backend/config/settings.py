@@ -170,6 +170,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5500",
     "http://127.0.0.1:5173",
     "http://localhost:5173",
+    "https://lifora-xi.vercel.app",
+
     "https://valiant-perfection-production-83978fba.up.railway.app",
 ]
 
