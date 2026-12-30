@@ -22,7 +22,7 @@ class DoctorAvailabilityListCreateAPIView(generics.ListCreateAPIView):
         if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
             return [IsAuthenticated()]
 
-        return [IsAdminRole() | IsDoctor()]
+        return [IsAdminRole | IsDoctor]
 
     def get_queryset(self):
         user = self.request.user
@@ -52,7 +52,7 @@ class DoctorAvailabilityDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
         if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
             return [IsAuthenticated()]
 
-        return [IsAdminRole() | IsDoctor()]
+        return [IsAdminRole | IsDoctor]
 
     def get_queryset(self):
         user = self.request.user
